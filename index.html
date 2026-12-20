@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>陳芊羽 Chien-Yu Chen | 個人介紹與學術作品集</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              bg: '#F4F5F9',
+              surface: '#FFFFFF',
+              tint: '#ECEEF6',
+              border: '#D8DBE8',
+              primary: '#5D6C94',    /* 低飽和霧霾藍 */
+              secondary: '#7B749C',  /* 低飽和薰衣草灰紫 */
+              accent: '#9A8FB8',     /* 柔和紫灰 */
+              dark: '#2F364A',
+              muted: '#646C80'
+            }
+          },
+          fontFamily: {
+            sans: ['"Noto Sans TC"', 'system-ui', '-apple-system', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    html { scroll-behavior: smooth; }
+    body { background-color: #F4F5F9; color: #2F364A; }
+    .glass-nav {
+      background: rgba(244, 245, 249, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    .card-hover {
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 24px -8px rgba(93, 108, 148, 0.16);
+    }
+    .progress-bar {
+      transition: width 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-brand-accent/25 selection:text-brand-dark">
+
+  <!-- 導覽列 -->
+  <header class="glass-nav fixed top-0 left-0 right-0 z-40 border-b border-brand-border/70">
+    <div class="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between">
+      <a href="#top" class="font-semibold tracking-wide text-brand-dark flex items-center gap-2">
+        <span class="w-2.5 h-2.5 rounded-full bg-gradient-to-tr from-brand-primary to-brand-secondary"></span>
+        <span data-i18n="nav_brand">陳芊羽</span>
+        <span class="text-xs font-normal text-brand-muted hidden sm:inline" data-i18n="nav_brand_sub">Chien-Yu Chen</span>
+      </a>
+      <nav class="hidden md:flex items-center gap-6 text-sm text-brand-muted">
+        <a href="#about" class="hover:text-brand-primary transition-colors" data-i18n="nav_about">關於我</a>
+        <a href="#languages" class="hover:text-brand-primary transition-colors" data-i18n="nav_languages">語言能力</a>
+        <a href="#academics" class="hover:text-brand-primary transition-colors" data-i18n="nav_academics">修課與實驗</a>
+        <a href="#projects" class="hover:text-brand-primary transition-colors" data-i18n="nav_projects">專題與報告</a>
+        <button id="lang-toggle" class="px-3 py-1 rounded-full border border-brand-border bg-white text-brand-primary text-xs font-semibold hover:bg-brand-tint transition-colors flex items-center gap-1.5" aria-label="Switch Language">
+          <i class="fa-solid fa-globe text-[11px]"></i>
+          <span id="lang-label">EN</span>
+        </button>
+        <a href="#contact" class="px-4 py-1.5 rounded-full bg-brand-primary text-white hover:bg-brand-secondary transition-colors" data-i18n="nav_contact">聯絡我</a>
+      </nav>
+      <div class="flex items-center gap-2 md:hidden">
+        <button id="lang-toggle-mobile" class="px-2.5 py-1 rounded-full border border-brand-border bg-white text-brand-primary text-xs font-semibold hover:bg-brand-tint transition-colors flex items-center gap-1" aria-label="Switch Language">
+          <i class="fa-solid fa-globe text-[11px]"></i>
+          <span id="lang-label-mobile">EN</span>
+        </button>
+        <button id="menu-btn" class="text-brand-dark p-2" aria-label="開啟選單">
+          <i class="fa-solid fa-bars text-lg"></i>
+        </button>
+      </div>
+    </div>
+    <!-- 手機選單 -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-brand-border px-6 py-4 space-y-3 text-sm text-brand-muted">
+      <a href="#about" class="block hover:text-brand-primary" data-i18n="nav_about">關於我</a>
+      <a href="#languages" class="block hover:text-brand-primary" data-i18n="nav_languages">語言能力</a>
+      <a href="#academics" class="block hover:text-brand-primary" data-i18n="nav_academics">修課與實驗</a>
+      <a href="#projects" class="block hover:text-brand-primary" data-i18n="nav_projects">專題與報告</a>
+      <a href="#contact" class="block text-brand-primary font-medium" data-i18n="nav_contact">聯絡我</a>
+    </div>
+  </header>
+
+  <main id="top" class="pt-16">
+    <!-- Hero 首頁區塊 -->
+    <section class="max-w-5xl mx-auto px-6 py-20 md:py-28 flex flex-col-reverse md:flex-row items-center gap-12">
+      <div class="flex-1 text-center md:text-left">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-brand-tint border border-brand-border text-xs font-medium text-brand-primary mb-5">
+          <i class="fa-solid fa-leaf text-[11px]"></i>
+          <span data-i18n="hero_badge">國立臺灣師範大學 生命科學系 大三</span>
+        </div>
+        <h1 class="text-3xl md:text-5xl font-bold tracking-tight text-brand-dark leading-tight mb-4">
+          <span data-i18n="hero_greeting">你好，我是 </span><span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-primary to-brand-secondary" data-i18n="hero_name">陳芊羽</span>
+        </h1>
+        <p class="text-base md:text-lg text-brand-muted leading-relaxed mb-8 max-w-xl mx-auto md:mx-0" data-i18n="hero_desc">
+          專注於生命科學領域的學習與實驗實作，喜歡將嚴謹的科學文獻轉化為清晰的架構與視覺呈現。這裡整理了我的學習歷程、語言檢定成績、重要課程與團隊專案。
+        </p>
+        <div class="flex flex-wrap items-center justify-center md:justify-start gap-3">
+          <a href="#languages" class="px-5 py-2.5 rounded-xl bg-brand-primary text-white text-sm font-medium hover:bg-brand-secondary transition-colors shadow-sm" data-i18n="hero_cta_scores">
+            檢視英檢成績
+          </a>
+          <a href="#projects" class="px-5 py-2.5 rounded-xl bg-white border border-brand-border text-brand-dark text-sm font-medium hover:border-brand-primary/50 hover:text-brand-primary transition-colors" data-i18n="hero_cta_projects">
+            探索專案作品
+          </a>
+        </div>
+      </div>
+
+      <!-- 個人照片圓形頭像區 -->
+      <div class="relative shrink-0">
+        <div class="w-48 h-48 md:w-60 md:h-60 rounded-full p-2 bg-gradient-to-br from-brand-primary/30 via-brand-accent/30 to-brand-tint shadow-lg">
+          <div class="w-full h-full rounded-full overflow-hidden bg-white border border-brand-border flex items-center justify-center relative">
+            <img
+              id="profile-photo"
+              src="profile.jpg"
+              alt="陳芊羽 個人照片"
+              class="w-full h-full object-cover object-top"
+              onerror="this.style.display='none'; document.getElementById('photo-placeholder').classList.remove('hidden');"
+            />
+            <div id="photo-placeholder" class="hidden w-full h-full flex flex-col items-center justify-center text-brand-primary/70 bg-brand-tint px-4 text-center">
+              <i class="fa-regular fa-user text-4xl mb-2"></i>
+              <span class="text-xs leading-relaxed" data-i18n="photo_placeholder">將照片命名為 <code>profile.jpg</code><br/>並與此檔案放於同資料夾</span>
+            </div>
+          </div>
+        </div>
+        <div class="absolute -bottom-2 -right-2 bg-white border border-brand-border rounded-xl px-3 py-1.5 shadow-sm text-xs font-medium text-brand-secondary">
+          <i class="fa-solid fa-flask mr-1"></i> Life Sciences
+        </div>
+      </div>
+    </section>
+
+    <!-- 關於我與學歷時間軸 -->
+    <section id="about" class="bg-white border-y border-brand-border/70 py-20">
+      <div class="max-w-5xl mx-auto px-6">
+        <div class="mb-10">
+          <p class="text-xs font-semibold uppercase tracking-widest text-brand-secondary mb-2">About Me</p>
+          <h2 class="text-2xl md:text-3xl font-bold text-brand-dark" data-i18n="about_title">學歷與背景</h2>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-8">
+          <div class="md:col-span-2 space-y-6">
+            <div class="relative pl-6 border-l-2 border-brand-border">
+              <span class="absolute -left-[7px] top-1.5 w-3 h-3 rounded-full bg-brand-primary"></span>
+              <span class="text-xs font-medium text-brand-secondary" data-i18n="edu_1_status">目前就讀</span>
+              <h3 class="text-lg font-semibold text-brand-dark mt-0.5" data-i18n="edu_1_title">國立臺灣師範大學（NTNU）生命科學系</h3>
+              <p class="text-sm text-brand-muted mt-1 leading-relaxed" data-i18n="edu_1_desc">
+                三年級在學中，完成系上多門生物實驗課程與實驗報告，並深入修習植物生理學等核心專業科目，培養數據整理、文獻探討與團隊簡報能力。
+              </p>
+            </div>
+
+            <div class="relative pl-6 border-l-2 border-brand-border">
+              <span class="absolute -left-[7px] top-1.5 w-3 h-3 rounded-full bg-brand-accent"></span>
+              <span class="text-xs font-medium text-brand-muted" data-i18n="edu_2_status">畢業高中</span>
+              <h3 class="text-lg font-semibold text-brand-dark mt-0.5" data-i18n="edu_2_title">臺中市立臺中女子高級中等學校</h3>
+              <p class="text-sm text-brand-muted mt-1 leading-relaxed" data-i18n="edu_2_desc">
+                奠定自然科學基礎與自主學習習慣，並在高中階段培養英文讀寫與跨領域探索的興趣。
+              </p>
+            </div>
+          </div>
+
+          <div class="bg-brand-bg border border-brand-border rounded-2xl p-6 space-y-4">
+            <h3 class="font-semibold text-brand-dark text-sm flex items-center gap-2">
+              <i class="fa-solid fa-sparkles text-brand-secondary"></i> <span data-i18n="traits_title">核心特質</span>
+            </h3>
+            <ul class="space-y-3 text-sm text-brand-muted">
+              <li class="flex items-start gap-2.5">
+                <i class="fa-solid fa-check text-brand-primary mt-1 text-xs"></i>
+                <span data-i18n="trait_1">具備英文學術文獻閱讀與簡報整理能力</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i class="fa-solid fa-check text-brand-primary mt-1 text-xs"></i>
+                <span data-i18n="trait_2">重視團隊協作、專案結構化與視覺美感</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i class="fa-solid fa-check text-brand-primary mt-1 text-xs"></i>
+                <span data-i18n="trait_3">修習大學日文選修課程，持續拓展跨國交流能力</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 語言能力與英檢成績（已去識別化） -->
+    <section id="languages" class="max-w-5xl mx-auto px-6 py-20">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-widest text-brand-secondary mb-2">Language Proficiency</p>
+          <h2 class="text-2xl md:text-3xl font-bold text-brand-dark" data-i18n="lang_title">語言檢定成績</h2>
+        </div>
+        <p class="text-xs text-brand-muted bg-white px-3.5 py-2 rounded-full border border-brand-border inline-flex items-center gap-1.5 w-fit">
+          <i class="fa-solid fa-shield-halved text-brand-primary"></i>
+          <span data-i18n="privacy_note">成績單已移除出生年月日、報名編號與考試號碼等個人隱私資訊</span>
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-6">
+        <!-- BESTEP 培力英檢卡片 -->
+        <div class="bg-white border border-brand-border rounded-2xl p-6 card-hover md:col-span-2">
+          <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-5 border-b border-brand-border/70">
+            <div>
+              <span class="text-xs font-medium text-brand-secondary bg-brand-tint px-2.5 py-1 rounded-full" data-i18n="bestep_org">LTTC 財團法人語言訓練測驗中心</span>
+              <h3 class="text-xl font-bold text-brand-dark mt-2" data-i18n="bestep_title">BESTEP 培力英檢</h3>
+            </div>
+            <div class="text-left md:text-right text-xs text-brand-muted">
+              <p data-i18n="bestep_date">測驗日期：2024-10-20 / 2024-11-23</p>
+              <p class="mt-0.5 text-brand-primary font-medium" data-i18n="bestep_redacted">已去識別化（隱藏考試號碼）</p>
+            </div>
+          </div>
+
+          <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <!-- 聽力 -->
+            <div class="bg-brand-bg rounded-xl p-4 border border-brand-border/60">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-sm font-semibold text-brand-dark" data-i18n="skill_listening">聽力 Listening</span>
+                <span class="px-2 py-0.5 rounded-md bg-brand-primary text-white text-xs font-bold">C1</span>
+              </div>
+              <div class="flex items-baseline gap-1.5 mb-2">
+                <span class="text-2xl font-bold text-brand-primary">132</span>
+                <span class="text-xs text-brand-muted" data-i18n="achieve_94">達成率 94%</span>
+              </div>
+              <div class="w-full h-2 bg-brand-border/60 rounded-full overflow-hidden">
+                <div class="h-full bg-brand-primary rounded-full progress-bar" style="width: 94%"></div>
+              </div>
+              <p class="text-[11px] text-brand-muted mt-2">Part 1: 36 · Part 2: 40 · Part 3: 56</p>
+            </div>
+
+            <!-- 閱讀 -->
+            <div class="bg-brand-bg rounded-xl p-4 border border-brand-border/60">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-sm font-semibold text-brand-dark" data-i18n="skill_reading">閱讀 Reading</span>
+                <span class="px-2 py-0.5 rounded-md bg-brand-secondary text-white text-xs font-bold">B2+</span>
+              </div>
+              <div class="flex items-baseline gap-1.5 mb-2">
+                <span class="text-2xl font-bold text-brand-secondary">124</span>
+                <span class="text-xs text-brand-muted" data-i18n="achieve_89">達成率 89%</span>
+              </div>
+              <div class="w-full h-2 bg-brand-border/60 rounded-full overflow-hidden">
+                <div class="h-full bg-brand-secondary rounded-full progress-bar" style="width: 89%"></div>
+              </div>
+              <p class="text-[11px] text-brand-muted mt-2">Part 1: 20 · Part 2: 60 · Part 3: 44</p>
+            </div>
+
+            <!-- 寫作 -->
+            <div class="bg-brand-bg rounded-xl p-4 border border-brand-border/60">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-sm font-semibold text-brand-dark" data-i18n="skill_writing">寫作 Writing</span>
+                <span class="px-2 py-0.5 rounded-md bg-brand-accent text-white text-xs font-bold">B2</span>
+              </div>
+              <div class="flex items-baseline gap-1.5 mb-2">
+                <span class="text-2xl font-bold text-brand-primary">280</span>
+                <span class="text-xs text-brand-muted">/ 360 (78%)</span>
+              </div>
+              <div class="w-full h-2 bg-brand-border/60 rounded-full overflow-hidden">
+                <div class="h-full bg-brand-accent rounded-full progress-bar" style="width: 78%"></div>
+              </div>
+              <p class="text-[11px] text-brand-muted mt-2">Part 1: 80 · Part 2: 100 · Part 3: 100</p>
+            </div>
+
+            <!-- 口說 -->
+            <div class="bg-brand-bg rounded-xl p-4 border border-brand-border/60">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-sm font-semibold text-brand-dark" data-i18n="skill_speaking">口說 Speaking</span>
+                <span class="px-2 py-0.5 rounded-md bg-brand-muted text-white text-xs font-bold">B1</span>
+              </div>
+              <div class="flex items-baseline gap-1.5 mb-2">
+                <span class="text-2xl font-bold text-brand-secondary">255</span>
+                <span class="text-xs text-brand-muted">/ 360 (71%)</span>
+              </div>
+              <div class="w-full h-2 bg-brand-border/60 rounded-full overflow-hidden">
+                <div class="h-full bg-brand-muted rounded-full progress-bar" style="width: 71%"></div>
+              </div>
+              <p class="text-[11px] text-brand-muted mt-2">Part 1: 80 · Part 2: 85 · Part 3: 90</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- TOEIC 多益卡片 -->
+        <div class="bg-white border border-brand-border rounded-2xl p-6 card-hover flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-medium text-brand-primary bg-brand-tint px-2.5 py-1 rounded-full" data-i18n="toeic_badge">ETS TOEIC 聽讀測驗</span>
+              <span class="text-xs text-brand-muted">2024/02/25</span>
+            </div>
+            <div class="flex items-baseline gap-2 mb-5">
+              <span class="text-4xl font-bold text-brand-dark">785</span>
+              <span class="text-sm text-brand-muted">/ 990</span>
+            </div>
+
+            <div class="space-y-3">
+              <div>
+                <div class="flex justify-between text-xs mb-1">
+                  <span class="text-brand-dark font-medium" data-i18n="skill_listening">聽力 Listening</span>
+                  <span class="text-brand-primary font-semibold">390 / 495</span>
+                </div>
+                <div class="w-full h-2 bg-brand-border/60 rounded-full overflow-hidden">
+                  <div class="h-full bg-brand-primary rounded-full progress-bar" style="width: 78.8%"></div>
+                </div>
+              </div>
+              <div>
+                <div class="flex justify-between text-xs mb-1">
+                  <span class="text-brand-dark font-medium" data-i18n="skill_reading">閱讀 Reading</span>
+                  <span class="text-brand-secondary font-semibold">395 / 495</span>
+                </div>
+                <div class="w-full h-2 bg-brand-border/60 rounded-full overflow-hidden">
+                  <div class="h-full bg-brand-secondary rounded-full progress-bar" style="width: 79.8%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <p class="text-[11px] text-brand-muted mt-5 pt-3 border-t border-brand-border/60">
+            <i class="fa-solid fa-lock mr-1 text-brand-primary"></i><span data-i18n="toeic_redacted">已隱藏出生年月日與報名編號</span>
+          </p>
+        </div>
+
+        <!-- 其他語言能力卡片 (TOEFL & 日文) -->
+        <div class="bg-white border border-brand-border rounded-2xl p-6 card-hover flex flex-col justify-between space-y-5">
+          <div>
+            <span class="text-xs font-medium text-brand-secondary bg-brand-tint px-2.5 py-1 rounded-full" data-i18n="toefl_badge">TOEFL 托福</span>
+            <h3 class="text-lg font-bold text-brand-dark mt-2" data-i18n="toefl_title">TOEFL 正式成績</h3>
+            <p class="text-sm text-brand-muted mt-1 leading-relaxed" data-i18n="toefl_desc">
+              已完成托福測驗並持有正式成績單。日後如需展示總分或各科分數，可直接在此欄位更新。
+            </p>
+          </div>
+          <div class="pt-4 border-t border-brand-border/60">
+            <span class="text-xs font-medium text-brand-muted bg-brand-bg px-2.5 py-1 rounded-full border border-brand-border" data-i18n="jp_badge">Japanese 日文</span>
+            <h3 class="text-base font-bold text-brand-dark mt-2" data-i18n="jp_title">大學日文選修課程</h3>
+            <p class="text-sm text-brand-muted mt-1" data-i18n="jp_desc">已完成大學部日文選修課程，具備基礎日文閱讀與日常會話能力。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 重要課程與生物實驗 (互動頁籤) -->
+    <section id="academics" class="bg-white border-y border-brand-border/70 py-20">
+      <div class="max-w-5xl mx-auto px-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-4">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-widest text-brand-secondary mb-2">Coursework & Labs</p>
+            <h2 class="text-2xl md:text-3xl font-bold text-brand-dark" data-i18n="academics_title">重要課程與實驗</h2>
+          </div>
+          <div class="inline-flex bg-brand-bg p-1 rounded-xl border border-brand-border w-fit">
+            <button data-tab="courses" class="tab-btn px-4 py-1.5 rounded-lg text-sm font-medium bg-white text-brand-primary shadow-sm transition-all" data-i18n="tab_courses">
+              重要課程
+            </button>
+            <button data-tab="labs" class="tab-btn px-4 py-1.5 rounded-lg text-sm font-medium text-brand-muted hover:text-brand-dark transition-all" data-i18n="tab_labs">
+              生物實驗
+            </button>
+          </div>
+        </div>
+
+        <!-- 課程內容 -->
+        <div id="tab-courses" class="tab-panel grid md:grid-cols-2 gap-5">
+          <div class="bg-brand-bg border border-brand-border rounded-2xl p-6 card-hover">
+            <div class="flex items-center gap-3 mb-3">
+              <div class="w-10 h-10 rounded-xl bg-brand-primary/15 text-brand-primary flex items-center justify-center">
+                <i class="fa-solid fa-seedling"></i>
+              </div>
+              <h3 class="font-bold text-brand-dark" data-i18n="course_1_title">植物生理學</h3>
+            </div>
+            <p class="text-sm text-brand-muted leading-relaxed" data-i18n="course_1_desc">
+              涵蓋隱花色素（Cryptochrome）訊息傳導、IAA 與細胞分裂素對根莖發育的調控、乙烯對根毛生長的影響、向地性訊息傳導機制、根系類型比較，以及晝夜節律（Circadian Rhythms）。
+            </p>
+          </div>
+
+          <div class="bg-brand-bg border border-brand-border rounded-2xl p-6 card-hover">
+            <div class="flex items-center gap-3 mb-3">
+              <div class="w-10 h-10 rounded-xl bg-brand-secondary/15 text-brand-secondary flex items-center justify-center">
+                <i class="fa-solid fa-dna"></i>
+              </div>
+              <h3 class="font-bold text-brand-dark" data-i18n="course_2_title">生命科學系核心必修</h3>
+            </div>
+            <p class="text-sm text-brand-muted leading-relaxed" data-i18n="course_2_desc">
+              建構完整的基礎生物學知識架構，並持續透過專題討論、文獻導讀與數據分析報告，強化科學寫作與批判性思考能力。（可於此處自行新增特定課程名稱）
+            </p>
+          </div>
+        </div>
+
+        <!-- 實驗內容 -->
+        <div id="tab-labs" class="tab-panel hidden grid md:grid-cols-2 gap-5">
+          <div class="bg-brand-bg border border-brand-border rounded-2xl p-6 card-hover">
+            <div class="flex items-center gap-3 mb-3">
+              <div class="w-10 h-10 rounded-xl bg-brand-primary/15 text-brand-primary flex items-center justify-center">
+                <i class="fa-solid fa-microscope"></i>
+              </div>
+              <h3 class="font-bold text-brand-dark" data-i18n="lab_1_title">系上生物實驗課程</h3>
+            </div>
+            <p class="text-sm text-brand-muted leading-relaxed" data-i18n="lab_1_desc">
+              具備多學期系上生物實驗課實作經驗，熟悉基礎實驗操作流程、實驗記錄整理與數據呈現，並獨立完成多份正式實驗報告。
+            </p>
+          </div>
+
+          <div class="bg-brand-bg border border-brand-border rounded-2xl p-6 card-hover">
+            <div class="flex items-center gap-3 mb-3">
+              <div class="w-10 h-10 rounded-xl bg-brand-accent/20 text-brand-secondary flex items-center justify-center">
+                <i class="fa-solid fa-file-lines"></i>
+              </div>
+              <h3 class="font-bold text-brand-dark" data-i18n="lab_2_title">實驗報告與成果預留區</h3>
+            </div>
+            <p class="text-sm text-brand-muted leading-relaxed" data-i18n="lab_2_desc">
+              日後可將具體實驗主題（例如特定實驗名稱、使用技術、結果圖表或 PDF 連結）直接補充至這個區塊，讓審查委員或教授快速了解你的實作能力。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 專題與報告作品集 -->
+    <section id="projects" class="max-w-5xl mx-auto px-6 py-20">
+      <div class="mb-10">
+        <p class="text-xs font-semibold uppercase tracking-widest text-brand-secondary mb-2">Projects & Presentations</p>
+        <h2 class="text-2xl md:text-3xl font-bold text-brand-dark" data-i18n="projects_title">專題與報告經歷</h2>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-6">
+        <!-- 專案 1 -->
+        <article class="bg-white border border-brand-border rounded-2xl p-6 card-hover flex flex-col justify-between cursor-pointer project-card" data-project-id="p1">
+          <div>
+            <span class="text-xs font-medium text-brand-primary bg-brand-tint px-2.5 py-1 rounded-full" data-i18n="p1_badge">團隊提案</span>
+            <h3 class="text-lg font-bold text-brand-dark mt-3" data-i18n="p1_title">三層口腔貼片產品提案報告</h3>
+            <p class="text-sm text-brand-muted mt-2 leading-relaxed line-clamp-3" data-i18n="p1_summary">
+              結合山竹素與 Lidocaine 成分設計三層結構口腔貼片，並規劃 6mm / 8mm 包裝盒、矽膠塗抹棒與宣傳視覺動畫。
+            </p>
+          </div>
+          <div class="flex items-center justify-between mt-5 pt-4 border-t border-brand-border/60">
+            <span class="text-xs text-brand-muted" data-i18n="view_details">點擊檢視詳情</span>
+            <i class="fa-solid fa-arrow-right text-brand-primary text-sm"></i>
+          </div>
+        </article>
+
+        <!-- 專案 2 -->
+        <article class="bg-white border border-brand-border rounded-2xl p-6 card-hover flex flex-col justify-between cursor-pointer project-card" data-project-id="p2">
+          <div>
+            <span class="text-xs font-medium text-brand-secondary bg-brand-tint px-2.5 py-1 rounded-full" data-i18n="p2_badge">學術簡報</span>
+            <h3 class="text-lg font-bold text-brand-dark mt-3" data-i18n="p2_title">森林蝙蝠與熱浪影響文獻探討</h3>
+            <p class="text-sm text-brand-muted mt-2 leading-relaxed line-clamp-3" data-i18n="p2_summary">
+              負責團隊學術簡報的文獻探討部分，整理熱浪對森林蝙蝠族群與行為影響的關鍵文獻，建立清晰的問題意識。
+            </p>
+          </div>
+          <div class="flex items-center justify-between mt-5 pt-4 border-t border-brand-border/60">
+            <span class="text-xs text-brand-muted" data-i18n="view_details">點擊檢視詳情</span>
+            <i class="fa-solid fa-arrow-right text-brand-secondary text-sm"></i>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 聯絡方式 -->
+    <footer id="contact" class="bg-white border-t border-brand-border/80 py-16">
+      <div class="max-w-5xl mx-auto px-6 text-center">
+        <p class="text-xs font-semibold uppercase tracking-widest text-brand-secondary mb-2">Contact</p>
+        <h2 class="text-2xl font-bold text-brand-dark mb-3" data-i18n="contact_title">聯絡與外部連結</h2>
+        <p class="text-sm text-brand-muted mb-8" data-i18n="contact_desc">歡迎透過以下管道與我聯繫，期待更多學術交流與合作機會。</p>
+
+        <div class="flex flex-wrap items-center justify-center gap-3 mb-8">
+          <button id="copy-email-btn" data-email="your.email@example.com" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-brand-primary text-white text-sm font-medium hover:bg-brand-secondary transition-colors shadow-sm">
+            <i class="fa-regular fa-envelope"></i>
+            <span id="copy-email-text">your.email@example.com</span>
+          </button>
+          <a href="#" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-brand-bg border border-brand-border text-brand-dark text-sm hover:border-brand-primary/50 hover:text-brand-primary transition-colors">
+            <i class="fa-brands fa-github"></i> GitHub
+          </a>
+          <a href="#" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-brand-bg border border-brand-border text-brand-dark text-sm hover:border-brand-primary/50 hover:text-brand-primary transition-colors">
+            <i class="fa-brands fa-facebook"></i> Facebook
+          </a>
+          <a href="#" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-brand-bg border border-brand-border text-brand-dark text-sm hover:border-brand-primary/50 hover:text-brand-primary transition-colors">
+            <i class="fa-brands fa-instagram"></i> Instagram
+          </a>
+        </div>
+
+        <p class="text-xs text-brand-muted">© 2026 <span data-i18n="footer_name">陳芊羽 Chien-Yu Chen</span>. All rights reserved.</p>
+      </div>
+    </footer>
+  </main>
+
+  <!-- 專案詳情彈窗 -->
+  <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-brand-dark/40 backdrop-blur-sm p-4">
+    <div class="bg-white border border-brand-border rounded-2xl max-w-lg w-full p-6 shadow-xl relative">
+      <button id="close-modal" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-brand-bg text-brand-muted hover:text-brand-dark flex items-center justify-center transition-colors" aria-label="關閉">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <p id="modal-subtitle" class="text-xs font-medium text-brand-secondary mb-1"></p>
+      <h3 id="modal-title" class="text-xl font-bold text-brand-dark mb-3 pr-8"></h3>
+      <p id="modal-desc" class="text-sm text-brand-muted leading-relaxed mb-5"></p>
+      <div id="modal-tags" class="flex flex-wrap gap-2"></div>
+    </div>
+  </div>
+
+  <script>
+    // 中英雙語字典
+    const translations = {
+      zh: {
+        nav_brand: '陳芊羽',
+        nav_brand_sub: 'Chien-Yu Chen',
+        nav_about: '關於我',
+        nav_languages: '語言能力',
+        nav_academics: '修課與實驗',
+        nav_projects: '專題與報告',
+        nav_contact: '聯絡我',
+        hero_badge: '國立臺灣師範大學 生命科學系 大三',
+        hero_greeting: '你好，我是 ',
+        hero_name: '陳芊羽',
+        hero_desc: '專注於生命科學領域的學習與實驗實作，喜歡將嚴謹的科學文獻轉化為清晰的架構與視覺呈現。這裡整理了我的學習歷程、語言檢定成績、重要課程與團隊專案。',
+        hero_cta_scores: '檢視英檢成績',
+        hero_cta_projects: '探索專案作品',
+        photo_placeholder: '將照片命名為 <code>profile.jpg</code><br/>並與此檔案放於同資料夾',
+        about_title: '學歷與背景',
+        edu_1_status: '目前就讀',
+        edu_1_title: '國立臺灣師範大學（NTNU）生命科學系',
+        edu_1_desc: '三年級在學中，完成系上多門生物實驗課程與實驗報告，並深入修習植物生理學等核心專業科目，培養數據整理、文獻探討與團隊簡報能力。',
+        edu_2_status: '畢業高中',
+        edu_2_title: '臺中市立臺中女子高級中等學校',
+        edu_2_desc: '奠定自然科學基礎與自主學習習慣，並在高中階段培養英文讀寫與跨領域探索的興趣。',
+        traits_title: '核心特質',
+        trait_1: '具備英文學術文獻閱讀與簡報整理能力',
+        trait_2: '重視團隊協作、專案結構化與視覺美感',
+        trait_3: '修習大學日文選修課程，持續拓展跨國交流能力',
+        lang_title: '語言檢定成績',
+        privacy_note: '成績單已移除出生年月日、報名編號與考試號碼等個人隱私資訊',
+        bestep_org: 'LTTC 財團法人語言訓練測驗中心',
+        bestep_title: 'BESTEP 培力英檢',
+        bestep_date: '測驗日期：2024-10-20 / 2024-11-23',
+        bestep_redacted: '已去識別化（隱藏考試號碼）',
+        skill_listening: '聽力 Listening',
+        skill_reading: '閱讀 Reading',
+        skill_writing: '寫作 Writing',
+        skill_speaking: '口說 Speaking',
+        achieve_94: '達成率 94%',
+        achieve_89: '達成率 89%',
+        toeic_badge: 'ETS TOEIC 聽讀測驗',
+        toeic_redacted: '已隱藏出生年月日與報名編號',
+        toefl_badge: 'TOEFL 托福',
+        toefl_title: 'TOEFL 正式成績',
+        toefl_desc: '已完成托福測驗並持有正式成績單。日後如需展示總分或各科分數，可直接在此欄位更新。',
+        jp_badge: 'Japanese 日文',
+        jp_title: '大學日文選修課程',
+        jp_desc: '已完成大學部日文選修課程，具備基礎日文閱讀與日常會話能力。',
+        academics_title: '重要課程與實驗',
+        tab_courses: '重要課程',
+        tab_labs: '生物實驗',
+        course_1_title: '植物生理學',
+        course_1_desc: '涵蓋隱花色素（Cryptochrome）訊息傳導、IAA 與細胞分裂素對根莖發育的調控、乙烯對根毛生長的影響、向地性訊息傳導機制、根系類型比較，以及晝夜節律（Circadian Rhythms）。',
+        course_2_title: '生命科學系核心必修',
+        course_2_desc: '建構完整的基礎生物學知識架構，並持續透過專題討論、文獻導讀與數據分析報告，強化科學寫作與批判性思考能力。（可於此處自行新增特定課程名稱）',
+        lab_1_title: '系上生物實驗課程',
+        lab_1_desc: '具備多學期系上生物實驗課實作經驗，熟悉基礎實驗操作流程、實驗記錄整理與數據呈現，並獨立完成多份正式實驗報告。',
+        lab_2_title: '實驗報告與成果預留區',
+        lab_2_desc: '日後可將具體實驗主題（例如特定實驗名稱、使用技術、結果圖表或 PDF 連結）直接補充至這個區塊，讓審查委員或教授快速了解你的實作能力。',
+        projects_title: '專題與報告經歷',
+        p1_badge: '團隊提案',
+        p1_title: '三層口腔貼片產品提案報告',
+        p1_summary: '結合山竹素與 Lidocaine 成分設計三層結構口腔貼片，並規劃 6mm / 8mm 包裝盒、矽膠塗抹棒與宣傳視覺動畫。',
+        p2_badge: '學術簡報',
+        p2_title: '森林蝙蝠與熱浪影響文獻探討',
+        p2_summary: '負責團隊學術簡報的文獻探討部分，整理熱浪對森林蝙蝠族群與行為影響的關鍵文獻，建立清晰的問題意識。',
+        view_details: '點擊檢視詳情',
+        contact_title: '聯絡與外部連結',
+        contact_desc: '歡迎透過以下管道與我聯繫，期待更多學術交流與合作機會。',
+        footer_name: '陳芊羽 Chien-Yu Chen',
+        copied_email: '已複製 Email！'
+      },
+      en: {
+        nav_brand: 'Chien-Yu Chen',
+        nav_brand_sub: 'NTNU Life Sciences',
+        nav_about: 'About',
+        nav_languages: 'Languages',
+        nav_academics: 'Academics',
+        nav_projects: 'Projects',
+        nav_contact: 'Contact',
+        hero_badge: 'Junior, Dept. of Life Science, NTNU',
+        hero_greeting: "Hi, I'm ",
+        hero_name: 'Chien-Yu Chen',
+        hero_desc: 'Focused on life science studies and laboratory practice, with a passion for translating rigorous scientific literature into clear frameworks and visual storytelling. Here is an overview of my academic journey, language scores, coursework, and team projects.',
+        hero_cta_scores: 'View Test Scores',
+        hero_cta_projects: 'Explore Projects',
+        photo_placeholder: 'Name your photo <code>profile.jpg</code><br/>in the same folder as this file',
+        about_title: 'Education & Background',
+        edu_1_status: 'Current',
+        edu_1_title: 'National Taiwan Normal University (NTNU) — B.S. in Life Science',
+        edu_1_desc: 'Currently a third-year undergraduate student. Completed multiple biology laboratory courses and lab reports, along with core subjects such as Plant Physiology, building strong skills in data organization, literature review, and team presentations.',
+        edu_2_status: 'High School',
+        edu_2_title: 'Taichung Girls’ Senior High School (TCGSH)',
+        edu_2_desc: 'Built a solid foundation in natural sciences and self-directed learning, while fostering interests in English reading/writing and interdisciplinary exploration.',
+        traits_title: 'Core Strengths',
+        trait_1: 'Proficient in reading English academic literature and preparing structured presentations',
+        trait_2: 'Strong focus on teamwork, project organization, and clean visual presentation',
+        trait_3: 'Completed university-level elective Japanese courses to expand cross-cultural communication',
+        lang_title: 'Language Proficiency',
+        privacy_note: 'Sensitive details (date of birth, registration and examinee numbers) have been redacted',
+        bestep_org: 'LTTC — Language Training & Testing Center',
+        bestep_title: 'BESTEP English Proficiency Test',
+        bestep_date: 'Test Dates: Oct 20 & Nov 23, 2024',
+        bestep_redacted: 'Redacted (Examinee number hidden)',
+        skill_listening: 'Listening',
+        skill_reading: 'Reading',
+        skill_writing: 'Writing',
+        skill_speaking: 'Speaking',
+        achieve_94: 'Achievement 94%',
+        achieve_89: 'Achievement 89%',
+        toeic_badge: 'ETS TOEIC Listening & Reading',
+        toeic_redacted: 'Date of birth and registration number hidden',
+        toefl_badge: 'TOEFL',
+        toefl_title: 'TOEFL Official Score',
+        toefl_desc: 'Completed the TOEFL examination and hold an official score report. Individual section scores can be added here anytime.',
+        jp_badge: 'Japanese',
+        jp_title: 'University Elective Japanese Courses',
+        jp_desc: 'Completed undergraduate elective Japanese courses, building foundational reading and everyday conversation skills.',
+        academics_title: 'Key Coursework & Labs',
+        tab_courses: 'Coursework',
+        tab_labs: 'Biology Labs',
+        course_1_title: 'Plant Physiology',
+        course_1_desc: 'Covers cryptochrome signaling, IAA and cytokinin regulation of root and shoot formation, ethylene effects on root hair growth, gravitropic signal transduction, root system comparisons, and circadian rhythms.',
+        course_2_title: 'Core Life Science Curriculum',
+        course_2_desc: 'Developed a comprehensive foundation in biology, continuously strengthening scientific writing and critical thinking through seminars, literature discussions, and data analysis reports. (Specific course names can be added here)',
+        lab_1_title: 'Undergraduate Biology Lab Courses',
+        lab_1_desc: 'Hands-on experience across multiple semesters of biology laboratory coursework, proficient in standard lab procedures, record keeping, data visualization, and formal lab report writing.',
+        lab_2_title: 'Lab Reports & Highlights Placeholder',
+        lab_2_desc: 'Specific lab topics (such as techniques used, key findings, charts, or PDF links) can be added here so reviewers and professors can quickly evaluate practical skills.',
+        projects_title: 'Projects & Presentations',
+        p1_badge: 'Team Proposal',
+        p1_title: 'Three-Layer Oral Patch Product Proposal',
+        p1_summary: 'Designed a three-layer oral patch formulated with mangostin and lidocaine, including 6mm / 8mm packaging boxes, a silicone applicator stick, and promotional visual animations.',
+        p2_badge: 'Academic Talk',
+        p2_title: 'Forest Bats & Heatwave Impacts: Literature Review',
+        p2_summary: 'Led the literature review section of a team academic presentation, synthesizing key studies on how heatwaves affect forest bat populations and behavior.',
+        view_details: 'View details',
+        contact_title: 'Contact & Links',
+        contact_desc: 'Feel free to reach out through the channels below for academic exchange or collaboration.',
+        footer_name: 'Chien-Yu Chen',
+        copied_email: 'Email copied!'
+      }
+    };
+
+    const projectDetails = {
+      p1: {
+        zh: {
+          title: '三層口腔貼片產品提案報告',
+          subtitle: '團隊協作專案 · 2026',
+          desc: '參與以山竹素（Mangostin）與 Lidocaine 為配方的三層口腔貼片產品提案開發。負責產品提案內容與視覺規劃，包含 6mm 與 8mm 產品包裝盒設計、矽膠塗抹棒結構、三層貼片示意圖，以及簡潔風格的 3D 動畫分鏡與宣傳展示規劃。',
+          tags: ['產品提案', '團隊協作', '視覺設計']
+        },
+        en: {
+          title: 'Three-Layer Oral Patch Product Proposal',
+          subtitle: 'Team Collaboration · 2026',
+          desc: 'Contributed to the product proposal for a three-layer oral patch formulated with mangostin and lidocaine. Developed visual concepts including 6mm and 8mm box designs, a silicone applicator stick, layer structure diagrams, and clean 3D storyboard planning for promotional animations.',
+          tags: ['Product Proposal', 'Teamwork', 'Visual Design']
+        }
+      },
+      p2: {
+        zh: {
+          title: '森林蝙蝠研究與熱浪影響文獻探討',
+          subtitle: '學術口頭報告 · 2026',
+          desc: '在 10 分鐘的團隊學術報告中，負責前 5 分鐘的文獻探討（Literature Review）段落，系統性地梳理熱浪對森林蝙蝠生理與棲地影響的既有研究，並協助銜接後續的知識缺口與研究假說。',
+          tags: ['文獻探討', '生態保育', '口頭簡報']
+        },
+        en: {
+          title: 'Forest Bats & Heatwave Impacts: Literature Review',
+          subtitle: 'Academic Presentation · 2026',
+          desc: 'Delivered the 5-minute literature review section of a 10-minute team academic presentation, systematically summarizing existing research on the physiological and habitat impacts of heatwaves on forest bats to bridge into knowledge gaps and hypotheses.',
+          tags: ['Literature Review', 'Ecology', 'Oral Presentation']
+        }
+      }
+    };
+
+    let currentLang = 'zh';
+
+    function applyLanguage(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang === 'zh' ? 'zh-Hant' : 'en';
+      document.title = lang === 'zh'
+        ? '陳芊羽 Chien-Yu Chen | 個人介紹與學術作品集'
+        : 'Chien-Yu Chen | Academic Portfolio';
+
+      const dict = translations[lang];
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.dataset.i18n;
+        if (dict[key] !== undefined) {
+          el.innerHTML = dict[key];
+        }
+      });
+
+      const nextLabel = lang === 'zh' ? 'EN' : '中文';
+      document.getElementById('lang-label').textContent = nextLabel;
+      document.getElementById('lang-label-mobile').textContent = nextLabel;
+    }
+
+    document.getElementById('lang-toggle').addEventListener('click', () => {
+      applyLanguage(currentLang === 'zh' ? 'en' : 'zh');
+    });
+    document.getElementById('lang-toggle-mobile').addEventListener('click', () => {
+      applyLanguage(currentLang === 'zh' ? 'en' : 'zh');
+    });
+
+    // 手機選單切換
+    const menuBtn = document.getElementById('menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    menuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    // 課程與實驗頁籤切換
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const tabPanels = document.querySelectorAll('.tab-panel');
+    tabBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.tab;
+        tabBtns.forEach(b => {
+          b.classList.remove('bg-white', 'text-brand-primary', 'shadow-sm');
+          b.classList.add('text-brand-muted');
+        });
+        btn.classList.add('bg-white', 'text-brand-primary', 'shadow-sm');
+        btn.classList.remove('text-brand-muted');
+
+        tabPanels.forEach(panel => {
+          panel.classList.toggle('hidden', panel.id !== `tab-${target}`);
+        });
+      });
+    });
+
+    // 專案彈窗（支援雙語）
+    const modal = document.getElementById('project-modal');
+    const modalTitle = document.getElementById('modal-title');
+    const modalSubtitle = document.getElementById('modal-subtitle');
+    const modalDesc = document.getElementById('modal-desc');
+    const modalTags = document.getElementById('modal-tags');
+
+    document.querySelectorAll('.project-card').forEach(card => {
+      card.addEventListener('click', () => {
+        const data = projectDetails[card.dataset.projectId][currentLang];
+        modalTitle.textContent = data.title;
+        modalSubtitle.textContent = data.subtitle;
+        modalDesc.textContent = data.desc;
+        modalTags.innerHTML = '';
+        data.tags.forEach(tag => {
+          const span = document.createElement('span');
+          span.className = 'text-xs px-2.5 py-1 rounded-full bg-brand-tint text-brand-primary font-medium';
+          span.textContent = tag;
+          modalTags.appendChild(span);
+        });
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      });
+    });
+
+    const closeModal = () => {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    };
+    document.getElementById('close-modal').addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+
+    // 一鍵複製 Email
+    const copyBtn = document.getElementById('copy-email-btn');
+    const copyText = document.getElementById('copy-email-text');
+    copyBtn.addEventListener('click', async () => {
+      const email = copyBtn.dataset.email;
+      try {
+        await navigator.clipboard.writeText(email);
+        copyText.textContent = translations[currentLang].copied_email;
+        setTimeout(() => { copyText.textContent = email; }, 2000);
+      } catch {
+        window.location.href = `mailto:${email}`;
+      }
+    });
+  </script>
+</body>
+</html>
